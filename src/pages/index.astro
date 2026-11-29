@@ -1,0 +1,289 @@
+---
+import Base from '../layouts/Base.astro';
+import Palette from '../components/Palette.astro';
+import { profile, hues, values, works, ideas, languages, tools, studies, facts } from '../data/profile';
+
+const [featured, ...others] = works;
+const pair = others.slice(0, 2);
+const trio = others.slice(2);
+const maxMonths = Math.max(...languages.map((l) => l.months));
+const year = new Date().getFullYear();
+const ic = (h: keyof typeof hues) => `--a:${hues[h][0]};--b:${hues[h][1]}`;
+const gh = `https://github.com/${profile.github}`;
+---
+
+<Base
+  title={`${profile.name} | 自己紹介`}
+  description={`${profile.affiliation}、${profile.name}の自己紹介。制作物、使ってきた技術、大学での学び。`}
+>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="ページ内の移動">
+      <a href="#top" class="brand">{profile.name}</a>
+      <ul class="nav-links">
+        <li><a href="#works">制作物</a></li>
+        <li><a href="#skills">技術</a></li>
+        <li><a href="#studies">学び</a></li>
+        <li><a href="#profile">プロフィール</a></li>
+      </ul>
+      <a class="btn btn-light btn-sm" href={gh}>GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-aff">{profile.affiliation}</p>
+        <h1 class="grad">{profile.name}</h1>
+        <p class="hero-lead">{profile.lead}</p>
+        <div class="hero-cta">
+          <a class="btn btn-light" href="#works">制作物を見る</a>
+          <a class="btn btn-dark" href={gh}>GitHub</a>
+        </div>
+      </div>
+      <div class="pal-stage">
+        <Palette />
+        <p class="pal-tip"><kbd class="kbd">/</kbd> で検索、<kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> で選択、<kbd class="kbd">↵</kbd> で開けます。</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="values-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="grad" id="values-h">興味を、形になるまで。</h2>
+          <p>大切にしている4つのことを、これまでの経験と一緒に紹介します。</p>
+        </div>
+        <ul class="values">
+          {
+            values.map((v) => (
+              <li>
+                  <h3>{v.title}</h3>
+                <p>{v.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="works" aria-labelledby="works-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="grad" id="works-h">制作物</h2>
+          <p>個人開発、ハッカソン、コンテストで作ってきたものです。</p>
+        </div>
+
+        <article class="card feature" id={featured.id}>
+          <div class="feature-main">
+            <div class="w-top">
+              <span class="chip chip-accent">{featured.status}</span>
+            </div>
+            <h3 class="feature-title">{featured.title}</h3>
+            <p class="w-summary">{featured.summary}</p>
+            {featured.body.map((p) => <p class="w-body">{p}</p>)}
+            <ul class="tags">{featured.tags.map((t) => <li>{t}</li>)}</ul>
+            {featured.link && <a class="btn btn-light" href={featured.link.href}>{featured.link.label}</a>}
+          </div>
+          <div class="window" aria-label="飯ガチャの構成">
+            <div class="window-bar"><span>構成</span></div>
+            <dl class="meta">
+              {
+                featured.meta.map((m) => (
+                  <div>
+                    <dt>{m.k}</dt>
+                    <dd>{m.v}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          {
+            pair.map((w) => (
+              <article class="card work" id={w.id}>
+                <div class="w-top">
+                  <span class="chip chip-accent">{w.status}</span>
+                </div>
+                <h3>{w.title}</h3>
+                <p class="w-summary">{w.summary}</p>
+                {w.where && <p class="w-where">{w.where}</p>}
+                {w.body.map((p) => <p class="w-body">{p}</p>)}
+                <ul class="tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
+              </article>
+            ))
+          }
+        </div>
+        <div class="grid-3">
+          {
+            trio.map((w) => (
+              <article class="card work" id={w.id}>
+                <div class="w-top">
+                  <span class="chip">{w.status}</span>
+                </div>
+                <h3>{w.title}</h3>
+                <p class="w-summary">{w.summary}</p>
+                {w.body.map((p) => <p class="w-body">{p}</p>)}
+                <ul class="tags">{w.tags.map((t) => <li>{t}</li>)}</ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="skills" aria-labelledby="skills-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="grad" id="skills-h">技術</h2>
+          <p>授業と個人開発で使ってきた言語とツールです。</p>
+        </div>
+        <div class="skills">
+          <div class="card">
+            <h3 class="card-title">プログラミング言語</h3>
+            <ul class="langs">
+              {
+                languages.map((l) => (
+                  <li>
+                    <span class="l-name">{l.name}</span>
+                    <span class="l-bar"><i style={`width:${((l.months / maxMonths) * 100).toFixed(1)}%`} /></span>
+                    <span class="l-len">{l.label}</span>
+                    <span class="l-use">{l.use}</span>
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="note">バーの長さは、使い始めてからのおおよその期間です。</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">フレームワーク・ツール</h3>
+            {
+              tools.map((t) => (
+                <div class="tool-group">
+                  <h4>{t.group}</h4>
+                  <ul class="tags">{t.items.map((x) => <li>{x}</li>)}</ul>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="studies" aria-labelledby="studies-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="grad" id="studies-h">大学での学び</h2>
+          <p>情報学部の授業で取り組んできた演習とレポートです。</p>
+        </div>
+        <div class="grid-4">
+          {
+            studies.map((s) => (
+              <div class="card study">
+                <h3>{s.field}</h3>
+                <ul>{s.items.map((t) => <li>{t}</li>)}</ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="ideas" aria-labelledby="ideas-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="grad" id="ideas-h">今後の構想</h2>
+          <p>まだ形になっていない、これから取り組みたいことです。</p>
+        </div>
+        <div class="grid-2 ideas">
+          {
+            ideas.map((d) => (
+              <div class="card idea">
+                <span class="chip">構想中</span>
+                <h3>{d.title}</h3>
+                <p>{d.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="profile" aria-labelledby="profile-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="grad" id="profile-h">プロフィール</h2>
+        </div>
+        <div class="card profile">
+          <div class="profile-name">
+            <div>
+              <p class="p-name">{profile.name}</p>
+              <p class="p-reading">{profile.reading}</p>
+            </div>
+          </div>
+          <dl class="facts">
+            {
+              facts.map((f) => (
+                <div>
+                  <dt>{f.k}</dt>
+                  <dd>{f.v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec closing" id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <h2 class="grad" id="contact-h">コードは、GitHubで公開しています。</h2>
+        <p>制作物のソースコードや、これから作るものはGitHubに置いています。</p>
+        <div class="hero-cta">
+          <a class="btn btn-light" href={gh}>GitHubを開く</a>
+          <a class="btn btn-dark" href="#top">ページの先頭へ</a>
+        </div>
+        {
+          profile.email && (
+            <p class="mail">
+              メール：<a href={`mailto:${profile.email}`}>{profile.email}</a>
+            </p>
+          )
+        }
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a href="#top" class="brand">{profile.name}</a>
+        <p class="foot-aff">{profile.affiliation}</p>
+      </div>
+      <div>
+        <h2>ページ</h2>
+        <ul>
+          <li><a href="#works">制作物</a></li>
+          <li><a href="#skills">技術</a></li>
+          <li><a href="#studies">大学での学び</a></li>
+          <li><a href="#profile">プロフィール</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>制作物</h2>
+        <ul>{works.slice(0, 4).map((w) => <li><a href={`#${w.id}`}>{w.title}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>リンク</h2>
+        <ul>
+          <li><a href={gh}>GitHub</a></li>
+          <li><a href={featured.link?.href}>飯ガチャのソースコード</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <p>© {year} {profile.name}</p>
+      <p>このサイトはAstroで制作しています。</p>
+    </div>
+  </footer>
+</Base>

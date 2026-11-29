@@ -1,0 +1,259 @@
+---
+// トップのランチャー風の画面。制作物・技術・プロフィールを検索して、キーボードでも選べます。
+import { profile, works, languages, facts, hues } from '../data/profile';
+
+type Item = {
+  group: string;
+  title: string;
+  sub: string;
+  acc: string;
+  icon: string;
+  a: string;
+  b: string;
+  href: string;
+  external?: boolean;
+  action: string;
+  kicker: string;
+  text: string;
+  meta: { k: string; v: string }[];
+};
+
+const items: Item[] = [
+  ...works.map((w) => ({
+    group: '制作物',
+    title: w.title,
+    sub: w.summary,
+    acc: w.status,
+    icon: w.icon,
+    a: hues[w.hue][0],
+    b: hues[w.hue][1],
+    href: `#${w.id}`,
+    action: '詳しく見る',
+    kicker: `制作物　${w.status}`,
+    text: w.body[0],
+    meta: w.meta,
+  })),
+  ...languages.map((l) => ({
+    group: '技術',
+    title: l.name,
+    sub: l.use,
+    acc: l.label,
+    icon: l.icon,
+    a: hues[l.hue][0],
+    b: hues[l.hue][1],
+    href: '#skills',
+    action: '技術の一覧を見る',
+    kicker: 'プログラミング言語',
+    text: `${l.label}使ってきました。主な用途は、${l.use}です。`,
+    meta: [
+      { k: '経験期間', v: l.label },
+      { k: '主な用途', v: l.use },
+    ],
+  })),
+  ...facts.map((f) => ({
+    group: 'プロフィール',
+    title: f.k,
+    sub: f.v,
+    acc: '',
+    icon: f.icon,
+    a: hues[f.hue][0],
+    b: hues[f.hue][1],
+    href: '#profile',
+    action: 'プロフィールを見る',
+    kicker: 'プロフィール',
+    text: f.v,
+    meta: [],
+  })),
+  {
+    group: 'リンク',
+    title: 'GitHub',
+    sub: `@${profile.github}`,
+    acc: '外部リンク',
+    icon: 'GH',
+    a: hues.slate[0],
+    b: hues.slate[1],
+    href: `https://github.com/${profile.github}`,
+    external: true,
+    action: 'GitHubを開く',
+    kicker: 'リンク',
+    text: '制作物のソースコードを公開しています。',
+    meta: [{ k: 'アカウント', v: `@${profile.github}` }],
+  },
+];
+
+const groups = [...new Set(items.map((i) => i.group))];
+const first = items[0];
+---
+
+<div class="pal" id="pal">
+  <div class="pal-search">
+    <svg viewBox="0 0 20 20" aria-hidden="true" class="pal-glass"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
+    <input
+      id="pal-q"
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="pal-list"
+      aria-autocomplete="list"
+      aria-activedescendant="opt-0"
+      aria-label="制作物・技術・プロフィールを検索"
+      placeholder="制作物や技術を検索…"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <kbd class="kbd">/</kbd>
+  </div>
+
+  <div class="pal-body">
+    <ul class="pal-list" id="pal-list" role="listbox" aria-label="検索結果">
+      {
+        groups.map((g) => (
+          <>
+            <li class="pal-group" role="presentation" data-group={g}>{g}</li>
+            {items.map((it, i) =>
+              it.group === g ? (
+                <li class={`pal-item${i === 0 ? ' sel' : ''}`} role="option" id={`opt-${i}`} data-i={i} data-group={g} aria-selected={i === 0 ? 'true' : 'false'}>
+                  <span class="pi-text">
+                    <span class="pi-title">{it.title}</span>
+                    <span class="pi-sub">{it.sub}</span>
+                  </span>
+                  {it.acc && <span class="pi-acc">{it.acc}</span>}
+                </li>
+              ) : null
+            )}
+          </>
+        ))
+      }
+      <li class="pal-empty" id="pal-empty" role="presentation" hidden>一致する項目はありません。別の言葉で検索してみてください。</li>
+    </ul>
+
+    <div class="pal-detail" aria-live="polite">
+      <p class="pd-kicker" id="pd-kicker">{first.kicker}</p>
+      <h2 class="pd-title" id="pd-title">{first.title}</h2>
+      <p class="pd-text" id="pd-text">{first.text}</p>
+      <dl class="pd-meta" id="pd-meta">
+        {
+          first.meta.map((m) => (
+            <div>
+              <dt>{m.k}</dt>
+              <dd>{m.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <a class="pd-act" id="pd-act" href={first.href}>{first.action}<kbd class="kbd">↵</kbd></a>
+    </div>
+  </div>
+
+  <div class="pal-foot">
+    <span class="pal-brand">{profile.name}</span>
+    <span class="pal-hints">
+      <span>選択 <kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd></span>
+      <span>開く <kbd class="kbd">↵</kbd></span>
+    </span>
+  </div>
+</div>
+
+<script type="application/json" id="pal-data" is:inline set:html={JSON.stringify(items)} />
+
+<script is:inline>
+{
+  const data = JSON.parse(document.getElementById('pal-data').textContent);
+  const q = document.getElementById('pal-q');
+  const list = document.getElementById('pal-list');
+  const empty = document.getElementById('pal-empty');
+  const opts = Array.from(list.querySelectorAll('.pal-item'));
+  const heads = Array.from(list.querySelectorAll('.pal-group'));
+  const $ = (id) => document.getElementById(id);
+  let visible = opts.slice();
+  let sel = 0;
+
+  const show = (d) => {
+    $('pd-kicker').textContent = d.kicker;
+    $('pd-title').textContent = d.title;
+    $('pd-text').textContent = d.text;
+    const meta = $('pd-meta');
+    meta.replaceChildren(
+      ...d.meta.map((m) => {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = m.k;
+        dd.textContent = m.v;
+        row.append(dt, dd);
+        return row;
+      })
+    );
+    const act = $('pd-act');
+    act.firstChild.textContent = d.action;
+    act.setAttribute('href', d.href);
+  };
+
+  const select = (k) => {
+    if (!visible.length) return;
+    sel = (k + visible.length) % visible.length;
+    opts.forEach((o) => {
+      o.classList.remove('sel');
+      o.setAttribute('aria-selected', 'false');
+    });
+    const o = visible[sel];
+    o.classList.add('sel');
+    o.setAttribute('aria-selected', 'true');
+    q.setAttribute('aria-activedescendant', o.id);
+    const top = o.offsetTop - list.offsetTop;
+    if (top < list.scrollTop + 32) list.scrollTop = Math.max(0, top - 32);
+    else if (top + o.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = top + o.offsetHeight - list.clientHeight + 8;
+    show(data[Number(o.dataset.i)]);
+  };
+
+  const open = () => {
+    const o = visible[sel];
+    if (!o) return;
+    const d = data[Number(o.dataset.i)];
+    if (d.external) {
+      $('pd-act').click();
+      return;
+    }
+    const target = document.querySelector(d.href);
+    if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
+  const filter = () => {
+    const term = q.value.trim().toLowerCase();
+    visible = opts.filter((o) => {
+      const d = data[Number(o.dataset.i)];
+      const hit = !term || (d.title + ' ' + d.sub + ' ' + d.acc + ' ' + d.group + ' ' + d.text).toLowerCase().includes(term);
+      o.hidden = !hit;
+      return hit;
+    });
+    heads.forEach((h) => (h.hidden = !visible.some((o) => o.dataset.group === h.dataset.group)));
+    empty.hidden = visible.length > 0;
+    list.scrollTop = 0;
+    if (visible.length) select(0);
+  };
+
+  q.addEventListener('input', filter);
+  q.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); select(sel + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); select(sel - 1); }
+    else if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); open(); }
+    else if (e.key === 'Escape') { q.value = ''; filter(); }
+  });
+  opts.forEach((o) =>
+    o.addEventListener('click', () => {
+      const k = visible.indexOf(o);
+      if (k === sel && o.classList.contains('sel')) open();
+      else select(k);
+    })
+  );
+  document.addEventListener('keydown', (e) => {
+    const t = e.target;
+    const typing = t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      q.focus();
+      document.getElementById('pal').scrollIntoView({ block: 'nearest' });
+    }
+  });
+}
+</script>
