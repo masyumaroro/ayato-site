@@ -7,12 +7,6 @@ interface Props {
 }
 const { title, description } = Astro.props;
 
-// ロゴと同じ、名前の一文字を入れたファビコン（ファイルを増やさないようにインラインで持たせています）
-const favicon =
-  'data:image/svg+xml,' +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e9bff"/><stop offset="1" stop-color="#3563e9"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/></svg>'
-  );
 ---
 
 <!doctype html>
@@ -27,7 +21,6 @@ const favicon =
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <link rel="icon" href={favicon} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

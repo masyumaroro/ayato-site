@@ -148,7 +148,7 @@ export const languages: { name: string; icon: string; hue: Hue; months: number; 
   { name: 'Python', icon: 'Py', hue: 'blue', months: 24, label: '約2年', use: '授業の課題、AtCoder、機械学習の演習' },
   { name: 'Java', icon: 'J', hue: 'red', months: 24, label: '約2年', use: '大学の授業' },
   { name: 'JavaScript', icon: 'JS', hue: 'amber', months: 6, label: '約半年', use: 'ブラウザゲームの制作' },
-  { name: 'C++', icon: 'C', hue: 'violet', months: 3, label: '約3か月', use: '競技プログラミング（グラフ問題）' },
+  { name: 'C++', icon: 'C', hue: 'violet', months: 18, label: '約1年半', use: '競技プログラミング（グラフ問題）' },
 ];
 
 export const tools: { group: string; items: string[] }[] = [
