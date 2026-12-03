@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Palette from '../components/Palette.astro';
-import { profile, hues, values, works, ideas, languages, tools, studies, facts } from '../data/profile';
+import { profile, hues, works, ideas, languages, tools, studies, facts } from '../data/profile';
 
 const [featured, ...others] = works;
 const pair = others.slice(0, 2);
@@ -43,25 +43,6 @@ const gh = `https://github.com/${profile.github}`;
       <div class="pal-stage">
         <Palette />
         <p class="pal-tip"><kbd class="kbd">/</kbd> で検索、<kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> で選択、<kbd class="kbd">↵</kbd> で開けます。</p>
-      </div>
-    </section>
-
-    <section class="sec" aria-labelledby="values-h">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="grad" id="values-h">興味を、形になるまで。</h2>
-          <p>大切にしている4つのことを、これまでの経験と一緒に紹介します。</p>
-        </div>
-        <ul class="values">
-          {
-            values.map((v) => (
-              <li>
-                  <h3>{v.title}</h3>
-                <p>{v.body}</p>
-              </li>
-            ))
-          }
-        </ul>
       </div>
     </section>
 

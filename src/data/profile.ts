@@ -5,10 +5,10 @@ export const profile = {
   name: '西囿 綾翔',
   reading: 'にしぞの あやと',
   affiliation: '近畿大学 情報学部 情報学科 3年',
-  lead: '興味を持ったことは、形になるまで作る。大学からプログラミングを始めた、情報学部の3年生です。',
+  lead: '大学からプログラミングを始めた、情報学部の3年生です。',
   github: 'masyumaroro',
   // 公開してよいメールアドレスを入れると、連絡先に表示されます（空のままなら表示しません）
-  email: '',
+  email: '2412110262u@kindai.ac.jp',
 };
 
 // アイコンの色（グラデーションの2色）
@@ -91,15 +91,16 @@ export const works: Work[] = [
     title: 'KINDAI PASS',
     icon: 'K',
     hue: 'teal',
-    status: '応募',
+    status: '最終選考',
     summary: '近大病院の通院支援アプリを広げるための提案',
     where: '近畿大学病院「通院支援アプリ アイデアコンテスト2026」',
     body: [
-      '「次にすること」だけを渡す、をコンセプトに、通院支援アプリをもっと使ってもらうための提案をまとめ、一次審査に個人で応募しました。',
+      '「次にすること」だけを渡す、をコンセプトに、通院支援アプリをもっと使ってもらうための提案をまとめ、個人で応募し最終選考まで進みました。',
     ],
     meta: [
       { k: 'コンテスト', v: '通院支援アプリ アイデアコンテスト2026' },
       { k: '形式', v: '個人で応募' },
+      { k: '結果', v: '最終選考' },
     ],
     tags: ['企画', 'UI/UX'],
   },
@@ -114,10 +115,10 @@ export const works: Work[] = [
       'ボタンを押すと、近くのおすすめの飲食店を提案してくれるアプリです。昼・夜や値段感の条件を指定できるようにし、友人にも使ってもらえる形で公開する予定です。',
     ],
     meta: [
-      { k: '種類', v: '個人開発' },
+      { k: '種類', v: 'チーム開発' },
       { k: '状況', v: '制作中' },
     ],
-    tags: ['個人開発'],
+    tags: ['チーム開発'],
   },
   {
     id: 'bot',
@@ -132,20 +133,6 @@ export const works: Work[] = [
       { k: '動作環境', v: 'macOS（LaunchAgent）' },
     ],
     tags: ['Gemini API', 'macOS'],
-  },
-  {
-    id: 'game',
-    title: 'ブラウザゲーム',
-    icon: 'G',
-    hue: 'green',
-    status: '過去の制作',
-    summary: 'JavaScriptで作ったボクセル風・妖怪集めのゲーム',
-    body: ['JavaScriptで約半年、ボクセル風のゲームや妖怪集めのゲームを制作していました。'],
-    meta: [
-      { k: '言語', v: 'JavaScript' },
-      { k: '期間', v: '約半年' },
-    ],
-    tags: ['JavaScript'],
   },
 ];
 
@@ -180,7 +167,6 @@ export const studies: { field: string; icon: string; hue: Hue; items: string[] }
 export const facts: { k: string; v: string; icon: string; hue: Hue }[] = [
   { k: '所属', v: '近畿大学 情報学部 情報学科 3年（2028年3月 卒業見込み）', icon: '学', hue: 'blue' },
   { k: '資格', v: '基本情報技術者試験 合格、普通自動車第一種運転免許（AT限定）', icon: '資', hue: 'green' },
-  { k: '課外活動', v: '英語研究会（文化会）会計補佐', icon: '英', hue: 'teal' },
   { k: '学習中', v: 'TOEIC（リスニングを重点的に学習中）', icon: '習', hue: 'violet' },
   { k: '趣味', v: 'バイク（PCX125）、筋力トレーニング、アクションゲーム', icon: '趣', hue: 'amber' },
 ];

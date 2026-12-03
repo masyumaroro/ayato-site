@@ -138,8 +138,7 @@ a { color: inherit; }
 
 .skills { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; }
 .langs { margin-top: 10px; }
-.langs li { display: grid; grid-template-columns: 34px 7em minmax(0, 1fr) 4.5em; grid-template-areas: 'i n b l' '. u u u'; align-items: center; column-gap: 14px; padding-block: 12px; border-bottom: 1px solid var(--line); }
-.langs .ic { grid-area: i; }
+.langs li { display: grid; grid-template-columns: 7em minmax(0, 1fr) 4.5em; grid-template-areas: 'n b l' 'u u u'; align-items: center; column-gap: 14px; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .l-name { grid-area: n; font-weight: 600; }
 .l-bar { grid-area: b; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .08); }
 .l-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #3563e9, #8fb0ff); }
@@ -149,7 +148,7 @@ a { color: inherit; }
 .tool-group h4 { font-size: 14px; font-weight: 500; color: var(--dim); }
 .tool-group .tags { margin-top: 8px; }
 
-.study h3 { margin-top: 16px; font-size: 17px; font-weight: 700; }
+.study h3 { margin-top: 0; font-size: 17px; font-weight: 700; }
 .study ul { margin-top: 10px; }
 .study li { position: relative; padding-left: 14px; font-size: 14px; line-height: 1.7; color: var(--muted); }
 .study li + li { margin-top: 8px; }
@@ -201,17 +200,17 @@ a { color: inherit; }
   .nav .btn { margin-inline-start: auto; }
   .pal-body { grid-template-columns: minmax(0, 1fr); height: auto; }
   .pal-list { max-height: 300px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .pal-detail { display: none; }
+  .pal-hints { display: none; }
+  .pal-tip { display: none; }
+  .pal-search .kbd { display: none; }
   .pi-sub { display: none; }
-  .pal-hints span:first-child { display: none; }
   .grid-2 { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
   .values, .grid-4 { grid-template-columns: minmax(0, 1fr); }
-  .values li { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 20px; }
-  .values .keycap { grid-row: span 2; }
-  .values h3 { margin-top: 4px; }
   .facts div, .meta div, .pd-meta div { grid-template-columns: 6.5em minmax(0, 1fr); gap: 10px; }
-  .langs li { grid-template-columns: 34px 6em minmax(0, 1fr) 4.2em; column-gap: 10px; }
+  .langs li { grid-template-columns: 6em minmax(0, 1fr) 4.2em; column-gap: 10px; }
   .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pal-search input { font-size: 16px; }
 }
