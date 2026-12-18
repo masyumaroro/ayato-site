@@ -8,7 +8,7 @@ export const profile = {
   lead: '大学からプログラミングを始めた、情報学部の3年生です。',
   github: 'masyumaroro',
   // 公開してよいメールアドレスを入れると、連絡先に表示されます（空のままなら表示しません）
-  email: '2412110262u@kindai.ac.jp',
+  email: '2412110262u(at)kindai.ac.jp',
 };
 
 // アイコンの色（グラデーションの2色）
